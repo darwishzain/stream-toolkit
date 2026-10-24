@@ -19,7 +19,7 @@ const CONFIG_PATH = isPackaged
 
 const EXAMPLE_CONFIG_PATH = `${CONFIG_PATH}.example`;
 const homePath = path.join(__dirname, '.');
-const overlays = fs.readdirSync(homePath).filter(
+const overlays = fs.readdirSync(path.join(__dirname, 'overlay')).filter(
     file => file.endsWith('.html')
     && file !== 'index.html'
     && file !== 'edit.html');

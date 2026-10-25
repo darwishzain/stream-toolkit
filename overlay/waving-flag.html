@@ -6,7 +6,7 @@
     <title>Waving Flag</title>
     <script type="text/javascript" src="./lib/main.js"></script>
 </head>
-<body class="th-fg">
+<body>
     <canvas id="flagCanvas"></canvas>
     <script>
         const canvas = document.getElementById("flagCanvas");
@@ -14,25 +14,7 @@
         const img = new Image();
         let waveOffset = 0;
 
-        function wavingflag(){
-            if(!config['waving-flag'].image)
-            {
-                errorMessage("Missing flag image for Waving Flag.");
-                return;
-            }
-            img.src = config['waving-flag'].image;
-            img.onload = () => {
-                sliceWidth = Math.max(1, img.width * 0.005);  // ~0.5% of width (min 1px)
-                frequency = (2 * Math.PI) / (img.width * 0.5); // ~2 full wave cycles across total width
-                amplitude = img.height * 0.08;                 // Max wave height is 8% of total height
-                speed = 0.08;
-                canvas.width = img.width;
-                canvas.height = img.height + amplitude * 2;
-                paddingY = amplitude;
-                animate();
-            };
-        }
-        function animate() {
+        function animation() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let x = 0; x < img.width; x += sliceWidth) {
                 // Anchored at the pole (left, x=0), maximum wave at the tip (right)
@@ -48,10 +30,67 @@
                 x, paddingY + yOffset, sliceWidth, img.height       // Destination slice
                 );
             }
-
             waveOffset += speed;
-            requestAnimationFrame(animate);
+            requestAnimationFrame(animation);
+        }
+        function animationsetup(){
+            sliceWidth = Math.max(1, img.width * 0.005);  // ~0.5% of width (min 1px)
+            frequency = (2 * Math.PI) / (img.width * 0.5); // ~2 full wave cycles across total width
+            amplitude = img.height * 0.08;                 // Max wave height is 8% of total height
+            speed = 0.08;
+            canvas.width = img.width;
+            canvas.height = img.height + amplitude * 2;
+            paddingY = amplitude;
+            animation();
+        }
+        function wavingflag(){
+            const source = config['waving-flag'].source;
+            if(!source)
+            {
+                errorMessage("Missing flag image for Waving Flag.");
+                return;
             }
+            if (source.split('?')[0].split('#')[0].endsWith('.svg')) {
+                fetch(source)
+                    .then(response => response.text())
+                    .then(svgText => {
+                        const parser = new DOMParser();
+                        const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
+                        // FIXED: Using "shapes" variables consistently here
+                        const shapes = svgDoc.querySelectorAll("path, circle, rect, polygon");
+                        shapes.forEach(el => {
+                            if (el.hasAttribute("fill") && el.getAttribute("fill") !== "none") {
+                                el.setAttribute("fill", "#000FF0");
+                            }
+                            if (el.hasAttribute("stroke") && el.getAttribute("stroke") !== "none") {
+                                el.setAttribute("stroke", "#000FF0");
+                            }
+                        });
+                        const serializer = new XMLSerializer();
+                        const updatedSvgText = serializer.serializeToString(svgDoc);
+
+                        const blob = new Blob([updatedSvgText], { type: "image/svg+xml" });
+                        const url = URL.createObjectURL(blob);
+
+                        // Bind the logic to load cleanly
+                        img.onload = () => {
+                            animationsetup();
+                            URL.revokeObjectURL(url); // Frees the Blob RAM safely
+                        };
+
+                        img.src = url;
+                    })
+                    .catch(err => {
+                        console.error("SVG coloring failed, falling back to original image:", err);
+                        img.onload = animationsetup;
+                        img.src = source;
+                    });
+            } else {
+                // Default fallback path for PNGs/JPGs
+                img.onload = animationsetup;
+                img.src = source;
+            }
+        }
     </script>
 
 </body>

@@ -1,0 +1,139 @@
+/*? Hologram theme */
+/*.overlay-container {
+    background-color: var(--colours-background);
+    border: 1px solid var(--colours-border);
+    border-radius: 8px;
+    box-shadow: 0 0 12px var(--colours-text-accent, transparent);
+    backdrop-filter: blur(8px);
+}
+*/
+/* ========================================
+   HOLOGRAM CONTAINER
+   ======================================== */
+
+.overlay-container {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--colours-background);
+    border: 1px solid var(--colours-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    box-shadow:
+        0 0 8px color-mix(
+            in srgb,
+            var(--colours-text-accent) 20%,
+            transparent
+        ),
+        inset 0 0 12px color-mix(
+            in srgb,
+            var(--colours-text-accent) 5%,
+            transparent
+        );
+}
+
+/* Holographic shimmer */
+.overlay-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        115deg,
+        transparent 25%,
+        color-mix(in srgb, var(--colours-accent) 5%, transparent) 40%,
+        color-mix(in srgb, var(--colours-text) 12%, transparent) 50%,
+        color-mix(in srgb, var(--colours-accent) 5%, transparent) 60%,
+        transparent 75%
+    );
+
+    background-size: 200% 100%;
+    animation: hologram-shimmer 8s linear infinite;
+}
+
+/* Fine scanlines */
+.overlay-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        color-mix(in srgb, var(--colours-text) 4%, transparent) 4px,
+        color-mix(in srgb, var(--colours-text) 4%, transparent) 5px
+    );
+}
+
+@keyframes hologram-shimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .overlay-container::before {
+        animation: none;
+        background-position: center;
+    }
+}
+.overlay-text-small {
+    font-size: 14px;
+}
+
+.overlay-text {
+    font-size: 20px;
+}
+
+.overlay-text-large {
+    font-size: 32px;
+}
+
+.overlay-text-display {
+    font-size: 48px;
+}
+
+.overlay-text-small,
+.overlay-text,
+.overlay-text-large,
+.overlay-text-display {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+}
+.overlay-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.overlay-icon {
+    margin: 5px 10px;
+    font-size: 28px;
+    color: var(--colours-text-accent);
+    flex-shrink: 0;
+    transition: transform 180ms ease, filter 180ms ease;
+    filter: drop-shadow(0 0 4px currentColor);
+}
+.overlay-divider {
+    border: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.3;
+}
+.overlay-status-indicator {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <script type="text/javascript" src="./lib/main.js"></script>
+    <!--<script src="/socket.io/socket.io.js"></script>-->
+</head>
+<body>
+    <div class="overlay-container"><span id="clock" class="overlay-text-large mx-auto">00:00:00</span></div>
+    <script>
+        const clock = document.getElementById('clock');
+        function updateClock(){
+            clock.textContent = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Kuala_Lumpur",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+            }).format(new Date());
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

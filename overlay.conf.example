@@ -1,56 +1,28 @@
 {
-    "theme":{
-        "id": "cyber-cyan",
-        "colors": {
-            "primary": "#00f3ff",
-            "secondary": "#7000ff",
-            "background": "rgba(5, 11, 20, 0.85)",
-            "text": "#ffffff",
-            "glow": "rgba(0, 243, 255, 0.6)"
-        },
-        "typography": {
-            "fontFamily": "'Roboto', monospace",
-            "fontSizeBase": "14px"
-        },
-        "aesthetics": {
-            "preset": "hologram",
-            "effects": {
-                "scanlines": {
-                "enabled": true,
-                "opacity": 0.2,
-                "speed": "4s"
-                },
-                "glitch": {
-                "enabled": true,
-                "intensity": "subtle",
-                "interval": "6s"
-                },
-                "glow": {
-                "enabled": true,
-                "blur": "12px",
-                "spread": "2px"
-                },
-                "glassmorphism": {
-                "enabled": true,
-                "blur": "8px",
-                "opacity": 0.75
-                },
-                "chromaticAberration": {
-                "enabled": true,
-                "offset": "2px"
-                }
-            }
-        }
+    "theme":"hologram",
+    "colours":{
+        "background": "#080D18",
+        "surface": "#111D30",
+        "text": "#E0F7FF",
+        "muted": "#5A5A5A",
+        "accent": "#35D9FF",
+        "border": "#263F5C"
+    },
+    "typography": {
+        "fontFamily": "'Roboto', monospace",
+        "fontSizeBase": "14px"
+    },
+        "chatbox":{
+        "twitch":"gentaranjin",
+        "youtube":"@gentaranjin"
     },
     "social-ticker":{
-        "duration":2000,
         "username":{
-            "twitter":"twittername",
-            "instagram":"instagramname",
-            "twitch":"twitchname"
+            "twitch":"gentaranjin",
+            "youtube":"gentaranjin"
         }
     },
     "waving-flag":{
-        "image":"https://upload.wikimedia.org/wikipedia/commons/6/61/Flag_of_Kelantan.svg"
+        "source":"/uploads/images/Flag_of_Kelantan.svg"
     }
 }

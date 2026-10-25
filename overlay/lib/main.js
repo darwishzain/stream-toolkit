@@ -16,7 +16,7 @@ function errorMessage(message, fix = null){
     const body = document.body;
     const error = document.createElement('div');
     error.textContent = message;
-    error.className = 'th-bg';
+    error.className = 'colours-background';
     error.style = `
         top:10px;
         margin: 2px auto;
@@ -31,33 +31,24 @@ function errorMessage(message, fix = null){
 }
 function setTheme(config){
     const root = document.documentElement;
-    const {colors,typography,aesthetics} = config.theme;
 
-    root.setAttribute('th-theme',config.theme.id);
-    root.style.setProperty('--th-accent', colors.primary);
-    root.style.setProperty('--th-secondary', colors.secondary);
-    root.style.setProperty('--th-bg', colors.background);
-    root.style.setProperty('--th-fg', colors.text);
-    root.style.setProperty('--th-glow', colors.glow);
-    if (typography) {
-        root.style.setProperty('--th-font-family', typography.fontFamily);
-        root.style.setProperty('--th-font-size-base', typography.fontSizeBase);
+    //root.setAttribute('th-theme',config.theme.id);
+    if(config.theme !== '')
+    {
+        const theme = document.createElement('link');
+        theme.href = './lib/themes/'+config.theme+'.css';
+        theme.rel = 'stylesheet';
+        head.appendChild(theme);
     }
-    root.setAttribute('data-aesthetic', aesthetics.preset);
-    const fx = aesthetics.effects;
-    if (!fx) return;
-    // Set CSS properties for fine-grained effect controls
-    if (fx.glow?.enabled) {
-        root.style.setProperty('--th-glow-blur', fx.glow.blur);
-    }
-
-    if (fx.scanlines?.enabled) {
-        root.style.setProperty('--th-scanline-opacity', fx.scanlines.opacity.toString());
-    }
-
-    if (fx.glassmorphism?.enabled) {
-        root.style.setProperty('--th-glass-blur', fx.glassmorphism.blur);
-        root.style.setProperty('--th-glass-opacity', fx.glassmorphism.opacity.toString());
+    root.style.setProperty('--colours-background', config.colours.background);
+    root.style.setProperty('--colours-surface', config.colours.surface);
+    root.style.setProperty('--colours-text', config.colours.text);
+    root.style.setProperty('--colours-text-muted', config.colours.muted);
+    root.style.setProperty('--colours-text-accent', config.colours.accent);
+    document.body.classList.add("colours-text");
+    if (config.typography) {
+        root.style.setProperty('--font-family', config.typography.fontFamily);
+        root.style.setProperty('--font-size-base', config.typography.fontSizeBase);
     }
 }
 config = null;

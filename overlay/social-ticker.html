@@ -6,10 +6,10 @@
     <title>Social Ticker</title>
     <script type="text/javascript" src="./lib/main.js" defer></script>
 </head>
-<body class="th-fg">
-    <div id="box" class="overlay-container th-fg th-bg" >
-        <i id="icon" class="overlay-icon th-accent-text bi bi-heart-fill" style="font-size: 28px;"></i>
-        <span id="username" class="overlay-text th-fg mx-1" style="font-weight: 600;">@YourUsername</span>
+<body>
+    <div id="box" class="overlay-container" >
+        <i id="icon" class="overlay-icon bi bi-heart-fill"></i>
+        <span id="username" class="overlay-text">@YourUsername</span>
     </div>
     <script>
         function socialticker(){
@@ -41,7 +41,7 @@
                 index = (index + 1) % Object.values(config["social-ticker"].username).length;
 
                 const platform = Object.keys(config["social-ticker"].username)[index];
-                iconElement.className = "overlay-icon th-accent-text"+socialicons.find(item => item[0] === platform);
+                iconElement.className = "overlay-icon "+socialicons.find(item => item[0] === platform);
 
                 const username = Object.values(config["social-ticker"].username)[index];
                 usernameElement.innerText = '@' + username;

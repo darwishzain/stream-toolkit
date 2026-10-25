@@ -3,36 +3,14 @@
 /**Midnight*/
 /* Default fallbacks if JSON fails to load */
 :root {
-    --th-bg: #0B0E14;
-    --th-surface: #1A1D23;
-    --th-fg: #E6EDF3;
-    --th-accent: #58A6FF;
-    --th-border: #30363D;
-    --th-glow: rgba(88, 166, 255, 0.4);
+    --colours-background: #0B0E14;
+    --colours-surface: #1A1D23;
+    --colours-text: #E6EDF3;
+    --colours-text-muted: #AAAAAA;
+    --colours-text-accent: #58A6FF;
+    --colours-border: #30363D;
 }
-.th-bg { background-color: var(--th-bg) !important; }
-.th-bg-accent { background-color: var(--th-accent) !important; }
-.th-surface { background-color: var(--th-surface) !important; }
-.th-fg { color: var(--th-fg) !important; }
-.th-accent-text { color: var(--th-accent) !important; }
-.th-border { border: 1px solid var(--th-border) !important; }
-.th-border-a { border: 1px solid var(--th-border) !important; }
-.th-border-bl{
-    border-bottom: 1px solid var(--th-border) !important;
-    border-left: 1px solid var(--th-border) !important;
-}
-html, body {
-    height: 100%;
-}
-body {
-    background-attachment: fixed;
-    background-size: cover;
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', sans-serif;
-    display: flex;
-    flex-direction: column;
-}
+/*? Animations */
 @keyframes slideIn {
     from { transform: translateX(-20px); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
@@ -42,98 +20,14 @@ body {
     from { transform: translateX(0); opacity: 1; }
     to { transform: translateX(-20px); opacity: 0; }
 }
-/* aesthetics */
-/* Base container structure */
-.overlay-container {
-    display: inline-flex;
-    width:max-content;
-    height:auto;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
-    border-radius: 6px;
-    box-sizing: border-box;
-}
-/* Content layout wrapper */
-.overlay-content {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-/* Generic element slots */
-.overlay-icon {
-    font-size: 28px;
-    line-height: 1;
-    flex-shrink: 0;
-}
-.overlay-label {
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-.overlay-text {
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 1.2;
-}
-.overlay-bubble {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-    max-width: 100%;
-    padding: 10px 14px;
-    border-radius: 8px;
-    box-sizing: border-box;
-    word-break: break-word; /* Prevents long URLs or spam from overflowing */
-}
-/* Chat Header (Badges + Username + Timestamp) */
-.overlay-bubble-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-/* Chat Body Text */
-.overlay-bubble-message {
-    font-size: 16px;
-    line-height: 1.4;
-    color: var(--th-fg);
-}
-/* Hologram preset targeting all generic containers */
-[data-aesthetic="hologram"] .overlay-container {
-    background: var(--th-bg-glass, rgba(11, 14, 20, 0.75));
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--th-accent);
-    box-shadow: 0 0 15px var(--th-glow);
-    position: relative;
-    overflow: hidden;
-}
-
-/* Hologram scanline effect */
-[data-aesthetic="hologram"] .overlay-container::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        transparent 50%,
-        rgba(0, 0, 0, 0.35) 51%
-    );
-    background-size: 100% 4px;
-    opacity: var(--th-scanline-opacity, 0.25);
-    pointer-events: none;
-}
-
-/* Hologram glow on generic icons and labels */
-[data-aesthetic="hologram"] .overlay-icon,
-[data-aesthetic="hologram"] .overlay-label {
-    text-shadow: 0 0 8px var(--th-glow);
-}
-[data-aesthetic="hologram"] .overlay-bubble {
-    background: var(--th-bg-glass, rgba(11, 14, 20, 0.65));
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-left: 3px solid var(--th-accent); /* Optional left accent highlight */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+.colours-background { background-color: var(--colours-background) !important; }
+.colours-background-accent { background-color: var(--colours-accent) !important; }
+.colours-surface { background-color: var(--colours-surface) !important; }
+.colours-text { color: var(--colours-text) !important; }
+.colours-text-muted { color: var(--colours-text-muted) !important; }
+.colours-text-accent { color: var(--colours-accent) !important; }
+.colours-border { border: 2px solid var(--colours-border) !important; }
+.colours-border-bottom-left {
+    border-bottom: 1px solid var(--colours-border) !important;
+    border-left: 1px solid var(--colours-border) !important;
 }

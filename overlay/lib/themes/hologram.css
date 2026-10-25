@@ -33,8 +33,14 @@
         );
 }
 
-/* Holographic shimmer */
-.overlay-container::before {
+.overlay-container-small {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: var(--colours-background);
+    border: 1px solid var(--colours-border);
+}
+.overlay-container::before,
+.overlay-container-small::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -53,15 +59,13 @@
     background-size: 200% 100%;
     animation: hologram-shimmer 8s linear infinite;
 }
-
-/* Fine scanlines */
-.overlay-container::after {
+.overlay-container::after,
+.overlay-container-small::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-
     background: repeating-linear-gradient(
         to bottom,
         transparent 0,
@@ -70,7 +74,6 @@
         color-mix(in srgb, var(--colours-text) 4%, transparent) 5px
     );
 }
-
 @keyframes hologram-shimmer {
     from {
         background-position: 100% 0;

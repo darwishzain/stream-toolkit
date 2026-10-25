@@ -8,10 +8,10 @@
     <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
-    <div id="chatbox" class=""></div>
+    <div id="chatbox"></div>
     <script>
         function chat(){
-            if(!config["chatbox"].twitchchannel)
+            if(!config.chatbox.twitch)
             {
                 errorMessage("Missing username for Twitch Chat.");
                 return;
@@ -21,17 +21,16 @@
             socket.on('chatMessage', (data) => {
                 console.log("Received message:", data);
                 const { platform, user, color, message, avatar } = data;
-                const bubble = document.createElement('div');
-                bubble.className = 'overlay-bubble th-bg';
-                bubble.innerHTML = `
-                <div class="overlay-bubble-header th-accent-text">
-                    <i class="overlay-icon th-accent-text bi bi-${platform}"></i>
-                    <span class="overlay-label th-accent-text">${user}</span>
-                </div>
-                <div class="overlay-bubble-message th-fg">
-                    ${message}
-                </div>`;
-                chatbox.appendChild(bubble);
+                const chatbubble = document.createElement('div');
+                chatbubble.className = 'overlay-container-small my-1';
+                chatbubble.innerHTML = `
+                    <span class="overlay-text" style="color: ${color};">
+                        <i class="bi bi-${platform}"></i>
+                        ${user}
+                    </span>
+                    <span class="overlay-text-accent">: ${message}</span>
+                `;
+                chatbox.appendChild(chatbubble);
                 if (chatbox.children.length > 50) {
                     chatbox.removeChild(chatbox.firstChild);
                     console.log("message removed");

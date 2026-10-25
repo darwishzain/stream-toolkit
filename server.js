@@ -71,14 +71,22 @@ function sendAlert(type, user, details, message = "") {
         timestamp: Date.now()
     });
 }
-if(config.twitchchannel)
+const twitchchannel = config.chatbox.twitch;
+if(twitchchannel !== '')
 {
     ComfyJS.onConnected = (address, port) => {
-        console.log(`[Twitch] Successfully connected to Twitch chat @${config.twitchchannel} at ${address}:${port}`);
+        console.log(`[Chat-Twitch] Successfully connected to Twitch chat @${twitchchannel} at ${address}:${port}`);
     };
     ComfyJS.onDisconnect = () => {
-        console.log("[Twitch] Disconnected from Twitch chat.");
+        console.log("[Chat-Twitch] Disconnected from Twitch chat.");
     };
+    io.emit('chatMessage',{
+        platform: 'twitch',
+        user: "Stream Overlay System",
+        color: "#9146FF",
+        message: "Chat message (Twitch) started",
+        avatar: null
+    });
     ComfyJS.onChat = (user,message,flags,self,extra) => {
         io.emit('chatMessage',{
             platform: 'twitch',
@@ -92,7 +100,7 @@ if(config.twitchchannel)
     ComfyJS.onResub = (user, msg, streak, total) => sendAlert('resub', user, `Resub x${total}`, msg);
     ComfyJS.onRaid = (user, viewers) => sendAlert('raid', user, `Raid with ${viewers} viewers`);
     ComfyJS.onReward = (user, title, cost, msg) => sendAlert('reward', user, `Redeemed: ${title}`, msg);
-    ComfyJS.Init(config.twitchchannel);
+    ComfyJS.Init(twitchchannel);
 }
 async function youtubeVideoId(youtubechannel){
     try{
@@ -100,9 +108,9 @@ async function youtubeVideoId(youtubechannel){
         const navigation = await youtube.resolveURL(`https://www.youtube.com/${youtubechannel}`);
         const channelId = navigation.payload?.browseId || navigation.endpoint?.payload?.browseId;
         if (!channelId) {
-            throw new Error(`[YouTube] Could not resolve channel ID for ${youtubechannel}`);
+            throw new Error(`[Chat-YouTube] Could not resolve channel ID for ${youtubechannel}`);
         }
-        console.log(`[YouTube] Resolved channel ID: ${channelId}`);
+        console.log(`[Chat-YouTube] Resolved channel ID: ${channelId}`);
         const channel = await youtube.getChannel(channelId);
         const liveTab = await channel.getLiveStreams();
         //const activeVideo = liveTab.videos?.[0];

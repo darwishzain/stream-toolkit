@@ -11,7 +11,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "init": "cp overlay.conf.example overlay.conf",
     "server": "node overlay/server.js",
-    "dev": "node --watch-path=./overlay --watch-path=./overlay.conf --watch-path=./index.html ./server.js"
+    "dev": "node --watch-path=./overlay --watch-path=./overlay.conf --watch-path=./index.html --watch-path=./server.js ./server.js"
   },
   "pkg": {
     "assets": [

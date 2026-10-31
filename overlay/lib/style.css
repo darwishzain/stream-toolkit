@@ -31,3 +31,60 @@
     border-bottom: 1px solid var(--colours-border) !important;
     border-left: 1px solid var(--colours-border) !important;
 }
+/*? CONTAINER*/
+.overlay-container-sm {
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+.overlay-container-md {
+    padding: 12px 16px;
+    border-radius: 10px;
+}
+.overlay-container-lg {
+    padding: 16px 20px;
+    border-radius: 12px;
+}
+/*? TEXT*/
+.overlay-text-sm {
+    font-size: 12px;
+    line-height: 1.4;
+}
+.overlay-text-md {
+    font-size: 16px;
+    line-height: 1.5;
+}
+.overlay-text-lg {
+    font-size: 20px;
+    line-height: 1.4;
+}
+.overlay-text-display {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+/*? LABEL*/
+.overlay-label-sm {
+    font-size: 10px;
+    line-height: 1.4;
+}
+.overlay-label-md {
+    font-size: 12px;
+    line-height: 1.4;
+}
+.overlay-label-lg {
+    font-size: 16px;
+    line-height: 1.5;
+}
+/*? ICON*/
+.overlay-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+.overlay-icon-md {
+    width: 24px;
+    height: 24px;
+}
+.overlay-icon-lg {
+    width: 36px;
+    height: 36px;
+}

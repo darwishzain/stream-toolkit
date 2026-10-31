@@ -7,9 +7,9 @@
     <script type="text/javascript" src="./lib/main.js" defer></script>
 </head>
 <body>
-    <div id="box" class="overlay-container" >
-        <i id="icon" class="overlay-icon bi bi-heart-fill"></i>
-        <span id="username" class="overlay-text">@YourUsername</span>
+    <div id="box" class="overlay-container-md" >
+        <i id="icon" class="overlay-icon-md bi bi-heart-fill"></i>
+        <span id="username" class="overlay-text-md">@YourUsername</span>
     </div>
     <script>
         function socialticker(){
@@ -41,7 +41,7 @@
                 index = (index + 1) % Object.values(config["social-ticker"].username).length;
 
                 const platform = Object.keys(config["social-ticker"].username)[index];
-                iconElement.className = "overlay-icon "+socialicons.find(item => item[0] === platform);
+                iconElement.className = "overlay-icon-md "+socialicons.find(item => item[0] === platform);
 
                 const username = Object.values(config["social-ticker"].username)[index];
                 usernameElement.innerText = '@' + username;

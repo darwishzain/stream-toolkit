@@ -8,19 +8,19 @@
     <!--<script src="/socket.io/socket.io.js"></script>-->
 </head>
 <body>
-    <div class="overlay-container"><span id="clock" class="overlay-text-large mx-auto">00:00:00</span></div>
+    <div class="overlay-container-md"><span id="clock" class="overlay-text-display mx-auto">00:00:00</span></div>
     <script>
         const clock = document.getElementById('clock');
         function updateClock(){
+            const timezone = config.timezone;
             clock.textContent = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Kuala_Lumpur",
+            timeZone: timezone,
             hour: "2-digit",
             minute: "2-digit",
             second: "2-digit",
             hour12: false
             }).format(new Date());
         }
-        updateClock();
         setInterval(updateClock, 1000);
     </script>
 </body>

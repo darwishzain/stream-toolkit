@@ -60,6 +60,7 @@ async function initializeOverlay(){
         setTheme(config);
         //Function key mapping
         const modules = [
+            { key: 'timezone', fn: typeof updateClock === 'function' ? updateClock : null },
             { key: 'social-ticker', fn: typeof socialticker === 'function' ? socialticker : null },
             { key: 'chatbox',       fn: typeof chat === 'function' ? chat : null },
             { key: 'waving-flag',   fn: typeof wavingflag === 'function' ? wavingflag : null }

@@ -1,5 +1,5 @@
 {
-    "theme":"hologram",
+    "theme":"glass",
     "colours":{
         "background": "#080D18",
         "surface": "#111D30",
@@ -12,7 +12,8 @@
         "fontFamily": "'Roboto', monospace",
         "fontSizeBase": "14px"
     },
-        "chatbox":{
+    "timezone":"Asia/Kuala_Lumpur",
+    "chatbox":{
         "twitch":"gentaranjin",
         "youtube":"@gentaranjin"
     },

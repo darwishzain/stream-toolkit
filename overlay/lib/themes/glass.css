@@ -1,0 +1,60 @@
+/*? Glass Theme*/
+.overlay-container-sm,
+.overlay-container-md,
+.overlay-container-lg{
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background-color: color-mix(
+        in srgb,
+        var(--colours-background) 70%,
+        transparent
+    );
+    border: 1px solid color-mix(
+        in srgb,
+        var(--colours-border) 65%,
+        var(--colours-background) 35%
+    );
+    border-radius: 12px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        0 8px 24px color-mix(
+            in srgb,
+            var(--colours-background) 35%,
+            transparent
+        ),
+        inset 0 1px 0 color-mix(
+            in srgb,
+            var(--colours-text-accent) 20%,
+            transparent
+        );
+}
+
+.overlay-text-sm,
+.overlay-text-md,
+.overlay-text-lg{
+    color: var(--colours-text);
+}
+
+.overlay-label-sm,
+.overlay-label-md,
+.overlay-label-lg {
+    color: var(--colours-text-muted);
+    letter-spacing: 0.04em;
+}
+
+.overlay-icon-sm,
+.overlay-icon-md,
+.overlay-icon-lg{
+    color: var(--colours-text-accent);
+    filter: drop-shadow(
+        0 0 4px color-mix(
+            in srgb,
+            var(--colours-text-accent) 35%,
+            transparent
+        )
+    );
+}

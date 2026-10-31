@@ -4,14 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stream Toolkit</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
     <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
-    <div id="overlays"></div>
+    <div id="overlays" class="w-100"></div>
     <script>
-        const socket = io();
         const overlays = document.getElementById('overlays');
-        
+        const socket = io();
+        socket.on('overlays',(overlayArray) => {
+            overlays.innerHTML = '';
+            overlayArray.forEach((overlay) => {
+                console.log(overlay);
+                overlays.innerHTML += `<a class="btn btn-primary mx-2" href="overlay/${overlay}">${overlay.replace('.html','')}</a>`;
+            });
+        });
     </script>
 </body>
 </html>

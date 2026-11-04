@@ -16,7 +16,7 @@
             overlays.innerHTML = '';
             overlayArray.forEach((overlay) => {
                 console.log(overlay);
-                overlays.innerHTML += `<a class="btn btn-primary mx-2" href="overlay/${overlay}">${overlay.replace('.html','')}</a>`;
+                overlays.innerHTML += `<a class="btn btn-primary mx-2" href="overlay/${overlay}" target="_blank">${overlay.replace('.html','')}</a>`;
             });
         });
     </script>

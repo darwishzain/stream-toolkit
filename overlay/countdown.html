@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown</title>
+    <script type="text/javascript" src="./lib/main.js"></script>
+    <!--<script src="/socket.io/socket.io.js"></script>-->
+</head>
+<body>
+    <div id="container" class="overlay-container-md d-flex flex-column">
+        <span id="text" class="overlay-text-md mx-auto"></span>
+        <span id="countdown" class="overlay-text-display mx-auto">00:00:00</span>
+    </div>
+    <script>
+        const countdown = document.getElementById('countdown');
+        const container = document.getElementById('container');
+        const text = document.getElementById('text');
+        let duration = 0;
+        function converttimer(timerString) {
+            const regex = /(\d+)\s*(h|m|s)/gi;
+            let match;
+            while ((match = regex.exec(timerString)) !== null) {
+                const value = Number(match[1]);
+                const unit = match[2].toLowerCase();
+                switch (unit) {
+                    case 'h':
+                        duration += value * 3600;
+                        break;
+                    case 'm':
+                        duration += value * 60;
+                        break;
+                    case 's':
+                        duration += value;
+                        break;
+                }
+            }
+        }
+        function setupCountdown(){
+            converttimer(config.countdown.timer);
+            text.textContent = config.countdown.text;
+            countdown.textContent = new Date(duration * 1000).toISOString().substr(11, 8);
+        }
+        function updateCountdown() {
+            if (duration <= 0) {
+                duration = 0;
+                console.log("Countdown finished");
+                if (container) {
+                    container.style.setProperty('display', 'none', 'important');
+                }
+                clearInterval(interval);
+                return;
+            }
+            duration -= 1;
+            console.log(duration);
+            countdown.textContent = new Date(duration * 1000).toISOString().substr(11, 8);
+        }
+        function startCountdown() {
+            interval = setInterval(updateCountdown, 1000);
+        }
+        container.addEventListener('click', () => {
+            startCountdown();
+        });
+    </script>
+</body>
+</html>

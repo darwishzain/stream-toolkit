@@ -60,6 +60,7 @@ async function initializeOverlay(){
         setTheme(config);
         //Function key mapping
         const modules = [
+            { key: 'countdown', fn: typeof setupCountdown === 'function' ? setupCountdown : null },
             { key: 'timezone', fn: typeof updateClock === 'function' ? updateClock : null },
             { key: 'social-ticker', fn: typeof socialticker === 'function' ? socialticker : null },
             { key: 'chatbox',       fn: typeof chat === 'function' ? chat : null },
@@ -67,8 +68,8 @@ async function initializeOverlay(){
         ];
 
         for (const { key, fn } of modules) {
-            if (!fn) continue; // Skip if function isn't present in this HTML file
-            if (!config[key]) {
+            if (!fn) continue;
+            if (!Object.hasOwn(config, key)) {
                 errorMessage(`Missing configuration for ${key}.`);
                 continue;
             }

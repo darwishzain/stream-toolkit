@@ -85,13 +85,6 @@ if(twitchchannel !== '')
     ComfyJS.onDisconnect = () => {
         console.log("[Chat-Twitch] Disconnected from Twitch chat.");
     };
-    io.emit('chatMessage',{
-        platform: 'twitch',
-        user: "Stream Overlay System",
-        color: "#9146FF",
-        message: "Chat message (Twitch) started",
-        avatar: null
-    });
     ComfyJS.onChat = (user,message,flags,self,extra) => {
         io.emit('chatMessage',{
             platform: 'twitch',

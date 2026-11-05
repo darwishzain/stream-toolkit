@@ -10,6 +10,10 @@ styleLink.forEach(link => {
     style.rel = 'stylesheet';
     head.appendChild(style);
 });
+const icon = document.createElement('link');
+icon.href = '/assets/broadcast.svg';
+icon.rel = 'icon';
+head.appendChild(icon);
 
 function errorMessage(message, fix = null){
     console.error(message);

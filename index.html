@@ -15,11 +15,25 @@
         const socket = io();
         socket.on('overlays',(overlayArray) => {
             overlays.innerHTML = '';
+            overlays.innerHTML += '<div class="w-100">';
+            overlays.innerHTML += '<h1 class="text-center w-100">Overlays</h1>';
             overlayArray.forEach((overlay) => {
-                console.log(overlay);
-                overlays.innerHTML += `<a class="btn btn-primary mx-2" href="overlay/${overlay}" target="_blank">${overlay.replace('.html','')}</a>`;
+                fetch('overlay/'+overlay)
+                    .then(response => response.text())
+                    .then(html => {
+                        const doc = new DOMParser().parseFromString(html, 'text/html');
+                        const title = doc.title;
+                        const pageId = doc.documentElement.getAttribute('data-page-id'); 
+                        console.log('Title:', title, 'ID:', pageId);
+                        overlays.innerHTML += `<a class="btn btn-primary mx-2" href="overlay/${overlay}" target="_blank">
+                            ${title}
+                        </a>`;
+                    });
+                //console.log(overlay);
             });
+            overlays.innerHTML += '</div>';
         });
+        
     </script>
 </body>
 </html>

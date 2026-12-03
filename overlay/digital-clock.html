@@ -8,9 +8,13 @@
     <!--<script src="/socket.io/socket.io.js"></script>-->
 </head>
 <body>
-    <div class="overlay-container-md"><span id="clock" class="overlay-text-display mx-auto">00:00:00</span></div>
+    <div class="overlay-container-md d-flex flex-column">
+        <span id="clock" class="overlay-text-display mx-auto">00:00:00</span>
+        <span id="timezone" class="overlay-label-sm">timezone</span>
+    </div>
     <script>
         const clock = document.getElementById('clock');
+        const timezoneText = document.getElementById('timezone');
         function updateClock(){
             const timezone = config.timezone;
             clock.textContent = new Intl.DateTimeFormat("en-GB", {
@@ -20,6 +24,7 @@
             second: "2-digit",
             hour12: false
             }).format(new Date());
+            timezoneText.textContent = `Timezone: ${timezone}`; 
         }
         setInterval(updateClock, 1000);
     </script>

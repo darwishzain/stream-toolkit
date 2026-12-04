@@ -55,13 +55,13 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.static(homePath));
-/*overlays.forEach(overlay => {
-    app.get('/overlay/'+overlay, (req,res) => {
-        res.send('overlay/'+overlay+'.html');
-    })
-});*/
+app.get(['/','/dashboard'], (req, res) => {
+    res.sendFile(path.join(homePath, 'index.html'));
+});
 io.on('connection', (socket) => {
-    socket.emit('overlays',overlays);
+    socket.on('getOverlays', () => {
+        socket.emit('overlays', overlays);
+    });
 });
 app.get('/api/config', (req, res) => {
     res.setHeader('Content-Type', 'application/json');

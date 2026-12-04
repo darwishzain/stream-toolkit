@@ -19,7 +19,7 @@
             const chatbox = document.getElementById('chatbox');
             const socket = io();
             socket.on('chatMessage', (data) => {
-                //console.log("Received message:", data);
+                console.log("Received message:", data);
                 const { platform, user, color, message, avatar } = data;
                 const chatbubble = document.createElement('div');
                 chatbubble.className = 'overlay-container-md my-1';

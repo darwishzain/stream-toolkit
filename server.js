@@ -62,13 +62,21 @@ io.on('connection', (socket) => {
     socket.on('getOverlays', () => {
         socket.emit('overlays', overlays);
     });
+    socket.on('testChat', (data) => {
+        console.log('Received testChat from client, emitting to overlay...');
+        io.emit('chatMessage', data);
+    });
+    socket.on('testAlert', (data) => {
+        console.log('Received testAlert from client, emitting to overlay...');
+        io.emit('streamAlert', data);
+    });
 });
 app.get('/api/config', (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.json(config);
 });
 function sendAlert(type, user, details, message = "") {
-    io.emit('overlay-alert', {
+    io.emit('streamAlert', {
         type,
         user,
         details,

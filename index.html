@@ -35,6 +35,59 @@
             overlays.innerHTML += '</div>';
         });
         socket.emit('getOverlays');
+        document.addEventListener("keydown", function(event) {
+            //event.preventDefault(); // Stops default browser behavior
+            const key = event.key.toLowerCase();
+            if (key === "c") {
+                socket.emit('testChat', {
+                    platform: 'twitch',
+                    user: 'TestViewer99',
+                    color: '#FF4500',
+                    message: 'PogChamp this overlay looks super clean!',
+                    avatar: null
+                });
+            }
+
+            if (key === "a") {
+                socket.emit('testAlert', {
+                    type: 'sub',
+                    user: 'TestSubscriber',
+                    title: 'Subscribed (1000)',
+                    message: 'Testing real io.emit alert!'
+                });
+            }
+                /*
+                io.emit('streamAlert', {
+                    type: 'sub',
+                    user: 'NewSubscriber',
+                    title: 'Subscribed (Tier 1)',
+                    message: 'Happy to support the stream!'
+                });
+                // 3. Test Resub Alert
+                io.emit('streamAlert', {
+                    type: 'resub',
+                    user: 'LoyalFan',
+                    title: 'Resub x12',
+                    message: 'One whole year! Let’s gooo!'
+                });
+
+                // 4. Test Raid Alert
+                io.emit('streamAlert', {
+                    type: 'raid',
+                    user: 'CoolStreamer',
+                    title: 'Raid with 150 viewers',
+                    message: ''
+                });
+
+                // 5. Test Channel Point Reward Alert
+                io.emit('streamAlert', {
+                    type: 'reward',
+                    user: 'HydrationCop',
+                    title: 'Redeemed: Drink Water',
+                    message: 'Take a sip right now!'
+                });
+                */
+        });
     </script>
 </body>
 </html>

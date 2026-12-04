@@ -4,19 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trigger</title>
-    <script type="text/javascript" src="./lib/main.js"></script>
+    <script type="text/javascript" src="/overlay/lib/main.js"></script>
     <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
+    <div id="trigger"></div>
     <script>
         function trigger(){
-            if(!config["trigger"].twitchchannel)
+            if(!config.trigger.twitch)
             {
                 errorMessage("Missing username for Twitch Chat.");
                 return;
             }
-            const chatbox = document.getElementById('chatbox');
+            const trigger = document.getElementById('trigger');
             const socket = io();
+            socket.on('streamAlert', (data) => {
+                console.log("Received message:", data);
+                const { type, user, details, message } = data;
+                const triggerbubble = document.createElement('div');
+                triggerbubble.className = 'overlay-container-md my-1 d-flex flex-column align-items-center';
+                triggerbubble.innerHTML = `
+                    <span class="overlay-text-lg">
+                        ${message}
+                    </span>
+                    <span class="overlay-text-sm">
+                        ${user}
+                    </span>
+                `;
+                trigger.appendChild(triggerbubble);
+                if (trigger.children.length > 5) {
+                    trigger.removeChild(trigger.firstChild);
+                    console.log("message removed");
+                }
+                window.scrollTo(0, document.body.scrollHeight);
+            });
         }
     </script>
 </body>

@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stream Toolkit</title>
     <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <script type="text/javascript" src="/overlay/lib/main.js"></script>
     <script src="/socket.io/socket.io.js"></script>
     <link rel="shortcut icon" href="/assets/broadcast.svg" type="image/x-icon">
 </head>
 <body>
-    <div id="overlays" class="w-100"></div>
+    <div id="overlays" class="overlay-container-md"></div>
     <script>
         const overlays = document.getElementById('overlays');
         const socket = io();
         socket.on('overlays',(overlayArray) => {
             overlays.innerHTML = '';
-            overlays.innerHTML += '<div class="w-100">';
-            overlays.innerHTML += '<h1 class="text-center w-100">Overlays</h1>';
+            overlays.innerHTML += '<div class="">';
+            overlays.innerHTML += '<h1 class="overlay-text-lg">Overlays</h1>';
             overlayArray.forEach((overlay) => {
                 fetch('overlay/'+overlay)
                     .then(response => response.text())
@@ -24,8 +25,8 @@
                         const doc = new DOMParser().parseFromString(html, 'text/html');
                         const title = doc.title;
                         const pageId = doc.documentElement.getAttribute('data-page-id'); 
-                        console.log('Title:', title, 'ID:', pageId);
-                        overlays.innerHTML += `<a class="btn btn-primary mx-2" href="overlay/${overlay}" target="_blank">
+                        //console.log('Title:', title, 'ID:', pageId);
+                        overlays.innerHTML += `<a class="overlay-container-sm btn text-white mx-2" href="overlay/${overlay}" target="_blank">
                             ${title}
                         </a>`;
                     });
@@ -33,7 +34,7 @@
             });
             overlays.innerHTML += '</div>';
         });
-        
+        socket.emit('getOverlays');
     </script>
 </body>
 </html>

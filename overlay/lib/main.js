@@ -1,6 +1,6 @@
 const head = document.head;
 const styleLink = [
-    "./lib/style.css",
+    "/overlay/lib/style.css",
     "https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css",
     "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
 ];
@@ -40,7 +40,7 @@ function setTheme(config){
     if(config.theme !== '')
     {
         const theme = document.createElement('link');
-        theme.href = './lib/themes/'+config.theme+'.css';
+        theme.href = '/overlay/lib/themes/'+config.theme+'.css';
         theme.rel = 'stylesheet';
         head.appendChild(theme);
     }

@@ -44,6 +44,18 @@
     padding: 16px 20px;
     border-radius: 12px;
 }
+.overlay-input-sm {
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+.overlay-input-md {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+.overlay-input-lg {
+    padding: 8px 12px;
+    border-radius: 8px;
+}
 /*? TEXT*/
 .overlay-text-sm {
     font-size: 12px;

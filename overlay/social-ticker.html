@@ -34,6 +34,7 @@
                 ["whatsapp", "bi bi-whatsapp"],
                 ["youtube", "bi bi-youtube"]
             ];
+            const duration = parseDuration(config["social-ticker"].duration)*1000 || 5000;
             const box = document.getElementById('box');
             const iconElement = document.getElementById('icon');
             const usernameElement = document.getElementById('username');
@@ -50,8 +51,8 @@
                 box.style.animation = 'slideIn 0.5s ease-in forwards';
                 setTimeout(() => {
                     box.style.animation = 'slideOut 0.5s ease-out forwards';
-                }, config["social-ticker"].duration);
-            }, config["social-ticker"].duration + 1000);
+                }, duration);
+            }, duration + 1000);
         }
     </script>
 </body>

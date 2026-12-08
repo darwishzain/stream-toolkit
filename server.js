@@ -75,6 +75,10 @@ app.get('/api/config', (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.json(config);
 });
+app.get('/api/timezones', (req, res) => {
+    const timezones = Intl.supportedValuesOf('timeZone');
+    res.json({ timezones });
+});
 function sendAlert(type, user, details, message = "") {
     io.emit('streamAlert', {
         type,

@@ -6,6 +6,7 @@
   "directories": {
     "lib": "lib"
   },
+  "bin":"server.js",
   "scripts": {
     "build:exe": "pkg ./server.js --targets node18-win-x64 --output dist/overlay.exe",
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -14,11 +15,15 @@
     "dev": "node --watch-path=./overlay --watch-path=./overlay.conf --watch-path=./index.html --watch-path=./server.js ./server.js"
   },
   "pkg": {
+    "targets":[
+      "node22-linux-x64",
+      "node22-win-x64"
+    ],
     "assets": [
       "overlay/**/*",
       "overlay.conf"
     ],
-    "outputPath": "dist"
+    "outputPath": "release"
   },
   "keywords": [],
   "dependencies": {

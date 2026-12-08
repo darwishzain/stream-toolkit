@@ -17,27 +17,8 @@
         const container = document.getElementById('container');
         const text = document.getElementById('text');
         let duration = 0;
-        function converttimer(timerString) {
-            const regex = /(\d+)\s*(h|m|s)/gi;
-            let match;
-            while ((match = regex.exec(timerString)) !== null) {
-                const value = Number(match[1]);
-                const unit = match[2].toLowerCase();
-                switch (unit) {
-                    case 'h':
-                        duration += value * 3600;
-                        break;
-                    case 'm':
-                        duration += value * 60;
-                        break;
-                    case 's':
-                        duration += value;
-                        break;
-                }
-            }
-        }
         function initOverlay(){
-            converttimer(config.countdown.timer);
+            duration = parseDuration(config.countdown.timer);
             text.textContent = config.countdown.text;
             countdown.textContent = new Date(duration * 1000).toISOString().substr(11, 8);
         }

@@ -76,3 +76,31 @@ if (document.readyState === 'loading') {
 } else {
     initializeOverlay();
 }
+
+function parseDuration(string) {
+    duration = 0;
+    const regex = /(\d+)\s*(h|m|s)/gi;
+    let match;
+    while ((match = regex.exec(string)) !== null) {
+        const value = Number(match[1]);
+        const unit = match[2].toLowerCase();
+        switch (unit) {
+            case 'h':
+                duration += value * 3600;
+                break;
+            case 'm':
+                duration += value * 60;
+                break;
+            case 's':
+                duration += value;
+                break;
+        }
+    }
+    return duration;
+}
+function formatDuration(seconds) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+}

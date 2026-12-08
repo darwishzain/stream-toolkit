@@ -79,6 +79,17 @@ app.get('/api/timezones', (req, res) => {
     const timezones = Intl.supportedValuesOf('timeZone');
     res.json({ timezones });
 });
+app.get('/api/themes', (req, res) => {
+    fs.readdir(path.join(__dirname, 'overlay', 'lib', 'themes'), (err, files) => {
+        if (err) {
+            console.error('[Theme] Error reading themes directory:', err);
+            res.status(500).json({ error: 'Failed to read themes directory' });
+            return;
+        }
+        const themes = files.filter(file => file.endsWith('.css')).map(file => path.basename(file, '.css'));
+        res.json({ themes });
+    });
+});
 function sendAlert(type, user, details, message = "") {
     io.emit('streamAlert', {
         type,

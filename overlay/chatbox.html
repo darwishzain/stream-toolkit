@@ -10,8 +10,8 @@
 <body>
     <div id="chatbox"></div>
     <script>
-        function chat(){
-            if(!config.chatbox.twitch)
+        function initOverlay(){
+            if(!config.username.twitch)
             {
                 errorMessage("Missing username for Twitch Chat.");
                 return;

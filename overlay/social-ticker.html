@@ -12,8 +12,8 @@
         <span id="username" class="overlay-text-md">@YourUsername</span>
     </div>
     <script>
-        function socialticker(){
-            if(!config['social-ticker'].username)
+        function initOverlay(){
+            if(!config.username)
             {
                 errorMessage("Missing list of usernames and platforms for Social Ticker.");
                 return;
@@ -29,6 +29,7 @@
                 ["spotify", "bi bi-spotify"],
                 ["telegram", "bi bi-telegram"],
                 ["threads", "bi bi-threads"],
+                ["tiktok", "bi bi-tiktok"],
                 ["twitch", "bi bi-twitch"],
                 ["whatsapp", "bi bi-whatsapp"],
                 ["youtube", "bi bi-youtube"]
@@ -38,12 +39,12 @@
             const usernameElement = document.getElementById('username');
             let index = 0;
             setInterval(() => {
-                index = (index + 1) % Object.values(config["social-ticker"].username).length;
+                index = (index + 1) % Object.values(config.username).length;
 
-                const platform = Object.keys(config["social-ticker"].username)[index];
+                const platform = Object.keys(config.username)[index];
                 iconElement.className = "overlay-icon-md "+socialicons.find(item => item[0] === platform);
 
-                const username = Object.values(config["social-ticker"].username)[index];
+                const username = Object.values(config.username)[index];
                 usernameElement.innerText = '@' + username;
 
                 box.style.animation = 'slideIn 0.5s ease-in forwards';

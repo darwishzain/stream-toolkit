@@ -36,7 +36,7 @@
                 }
             }
         }
-        function setupCountdown(){
+        function initOverlay(){
             converttimer(config.countdown.timer);
             text.textContent = config.countdown.text;
             countdown.textContent = new Date(duration * 1000).toISOString().substr(11, 8);

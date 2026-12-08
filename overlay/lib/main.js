@@ -62,23 +62,8 @@ async function initializeOverlay(){
         config = await confResponse.json();
         //Theme
         setTheme(config);
-        //Function key mapping
-        const modules = [
-            { key: 'countdown', fn: typeof setupCountdown === 'function' ? setupCountdown : null },
-            { key: 'timezone', fn: typeof updateClock === 'function' ? updateClock : null },
-            { key: 'social-ticker', fn: typeof socialticker === 'function' ? socialticker : null },
-            { key: 'chatbox',       fn: typeof chat === 'function' ? chat : null },
-            { key: 'trigger',       fn: typeof trigger === 'function' ? trigger : null },
-            { key: 'waving-flag',   fn: typeof wavingflag === 'function' ? wavingflag : null }
-        ];
-
-        for (const { key, fn } of modules) {
-            if (!fn) continue;
-            if (!Object.hasOwn(config, key)) {
-                errorMessage(`Missing configuration for ${key}.`);
-                continue;
-            }
-            fn();
+        if (typeof initOverlay === 'function') {
+            initOverlay(); // Optionally pass arguments here
         }
     }
     catch(error)

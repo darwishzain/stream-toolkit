@@ -1,32 +1,44 @@
 {
-  "name": "Streaming Toolkit",
+  "name": "stream-toolkit",
   "version": "1.0.0",
   "description": "Live Streaming Toolkit",
-  "main": "overlay/server.js",
+  "main": "bundle.cjs",
+  "bin": "./bundle.cjs",
   "directories": {
     "lib": "lib"
   },
-  "bin":"server.js",
   "scripts": {
-    "build:exe": "pkg ./server.js --targets node18-win-x64 --output dist/overlay.exe",
+    "bundle": "node build.cjs",
+    "build:linux": "npm run bundle && pkg . -t node22-linux-x64 --out-path release/linux --public --public-packages \"*\" && cp -p node_modules/open/xdg-open release/linux/ && cp overlay.conf.example release/linux/ && rm -f bundle.cjs",
+    "build:win": "npm run bundle && pkg . -t node22-win-x64 -o release/win/stream-toolkit.exe --no-bytecode --public --public-packages \"*\" && cp overlay.conf.example release/win/ && rm -f bundle.cjs",
+    "build:win2": "npm run bundle && pkg . -t node22-win-x64 -o release/win/stream-toolkit.exe --no-bytecode --sea && cp overlay.conf.example release/win/ && rm -f bundle.cjs",
+    "build:mac": "npm run bundle && pkg . -t node22-macos-x64,node22-macos-arm64 --out-path release/mac --public --public-packages \"*\" && cp overlay.conf.example release/mac/ && rm -f bundle.cjs",
+    "build": "npm run build:linux && npm run build:win && npm run build:mac",
     "test": "echo \"Error: no test specified\" && exit 1",
     "init": "cp overlay.conf.example overlay.conf",
     "server": "node overlay/server.js",
     "dev": "node --watch-path=./overlay --watch-path=./overlay.conf --watch-path=./index.html --watch-path=./server.js ./server.js"
   },
   "pkg": {
-    "targets":[
+    "targets": [
       "node22-linux-x64",
+      "node22-mac-x64",
       "node22-win-x64"
     ],
     "assets": [
-      "overlay/**/*",
-      "overlay.conf"
+      "/assets",
+      "/overlay",
+      "node_modules/fflate/**/*",
+      "node_modules/@bufbuild/protobuf/**/*",
+      "/overlay.conf",
+      "/overlay.conf.example",
+      "/index.html"
     ],
     "outputPath": "release"
   },
   "keywords": [],
   "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",
     "comfy.js": "^1.1.29",
@@ -40,6 +52,7 @@
     "@yao-pkg/pkg": "^6.23.0",
     "browser-sync": "^2.25.0",
     "concurrently": "^10.0.5",
+    "esbuild": "^0.28.2",
     "nodemon": "^1.14.10"
   }
 }

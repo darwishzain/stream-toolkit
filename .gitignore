@@ -4,6 +4,7 @@ assets/audios/*
 !assets/audios/.gitkeep
 .env
 venv
+release
 
 *.conf
 # Logs

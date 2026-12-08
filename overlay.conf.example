@@ -1,5 +1,5 @@
 {
-    "theme":"glass",
+    "theme":"hologram",
     "colours":{
         "background": "#080D18",
         "surface": "#111D30",
@@ -13,15 +13,24 @@
         "fontSizeBase": "14px"
     },
     "timezone":"Asia/Kuala_Lumpur",
-    "chatbox":{
+    "username":{
+        "instagram":"gentaranjin",
+        "tiktok":"gentaranjin",
         "twitch":"gentaranjin",
-        "youtube":"@gentaranjin"
+        "youtube":"gentaranjin"
+    },
+    "audioplayer":{
+        "local": ""
+    },
+    "countdown":{
+        "timer":"2m",
+        "text":"Live starting in..."
+    },
+    "chatbox":{
+        "transparency":0.8
     },
     "social-ticker":{
-        "username":{
-            "twitch":"gentaranjin",
-            "youtube":"gentaranjin"
-        }
+        "duration":2000
     },
     "waving-flag":{
         "source":"/uploads/images/Flag_of_Kelantan.svg"

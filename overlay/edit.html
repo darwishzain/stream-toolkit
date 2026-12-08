@@ -63,14 +63,41 @@
             <select name="timezone" id="timezone" class="overlay-input-sm"></select>
             <p class="overlay-text-md">Social Media</p>
             <div class="row">
-                <label for="instagram" class="overlay-text-sm">https://instagram.com/</label>
-                <input type="text" name="instagram" id="instagram" placeholder="Instagram" class="overlay-input-sm">
-                <label for="tiktok" class="overlay-text-sm">https://tiktok.com/@</label>
-                <input type="text" name="tiktok" id="tiktok" placeholder="TikTok" class="overlay-input-sm">
-                <label for="twitch" class="overlay-text-sm">https://twitch.tv/</label>
-                <input type="text" name="twitch" id="twitch" placeholder="Twitch" class="overlay-input-sm">
-                <label for="youtube" class="overlay-text-sm">https://youtube.com/@</label>
-                <input type="text" name="youtube" id="youtube" placeholder="YouTube" class="overlay-input-sm">
+                <div class="col-3 d-flex flex-column">
+                    <label for="instagram" class="overlay-text-sm">https://instagram.com/</label>
+                    <input type="text" name="instagram" id="instagram" placeholder="Instagram" class="overlay-input-sm">
+                </div>
+                <div class="col-3 d-flex flex-column">
+                    <label for="tiktok" class="overlay-text-sm">https://tiktok.com/@</label>
+                    <input type="text" name="tiktok" id="tiktok" placeholder="TikTok" class="overlay-input-sm">
+                </div>
+                <div class="col-3 d-flex flex-column">
+                    <label for="twitch" class="overlay-text-sm">https://twitch.tv/</label>
+                    <input type="text" name="twitch" id="twitch" placeholder="Twitch" class="overlay-input-sm">
+                </div>
+                <div class="col-3 d-flex flex-column">
+                    <label for="youtube" class="overlay-text-sm">https://youtube.com/@</label>
+                    <input type="text" name="youtube" id="youtube" placeholder="YouTube" class="overlay-input-sm">
+                </div>
+            </div>
+            <p class="overlay-text-md">Countdown</p>
+            <div class="row">
+                <div class="col-6 d-flex flex-column">
+                    <label for="countdowntext" class="overlay-text-sm">Countdown Text</label>
+                    <input type="text" name="countdowntext" id="countdowntext" class="overlay-input-sm">
+                </div>
+                <div class="col-2 d-flex flex-column">
+                    <label for="hour" class="overlay-text-sm">Hour</label>
+                    <input type="number" name="hour" id="hour" class="overlay-input-sm">
+                </div>
+                <div class="col-2 d-flex flex-column">
+                    <label for="minute" class="overlay-text-sm">Minute</label>
+                    <input type="number" name="minute" id="minute" class="overlay-input-sm">
+                </div>
+                <div class="col-2 d-flex flex-column">
+                    <label for="second" class="overlay-text-sm">Second</label>
+                    <input type="number" name="second" id="second" class="overlay-input-sm">
+                </div>
             </div>
         </div>
         <div id="view" class="overlay-container-lg w-50"></div>
@@ -120,9 +147,37 @@
                 overlayedit.querySelector('#tiktok').value = data.username.tiktok;
                 overlayedit.querySelector('#twitch').value = data.username.twitch;
                 overlayedit.querySelector('#youtube').value = data.username.youtube;
+                overlayedit.querySelector('#countdowntext').value = data.countdown.text;
+                const regex = /(\d+)\s*(h|m|s)/gi;
+                let match;
+                while ((match = regex.exec(data.countdown.timer)) !== null) {
+                    const value = Number(match[1]);
+                    const unit = match[2].toLowerCase();
+                    switch (unit) {
+                        case 'h':
+                            overlayedit.querySelector('#hour').value = value || 0;
+                            break;
+                        case 'm':
+                            overlayedit.querySelector('#minute').value = value || 0;
+                            break;
+                        case 's':
+                            overlayedit.querySelector('#second').value = value || 0;
+                            break;
+                    }
+                }
                 overlayview.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
             });
         overlayedit.addEventListener('input', () => {
+            const numberInputs = document.querySelectorAll('input[type="number"]');
+            numberInputs.forEach((input) => {
+                input.min = '0';
+                input.addEventListener('input', () => {
+                    input.value = input.value.replace(/-/g, '');
+                });
+            });
+            const h = Number(overlayedit.querySelector('#hour').value) || 0;
+            const m = Number(overlayedit.querySelector('#minute').value) || 0;
+            const s = Number(overlayedit.querySelector('#second').value) || 0;
             const updatedConfig = {
                 theme: overlayedit.querySelector('#theme').value,
                 typography: {
@@ -143,6 +198,10 @@
                     tiktok: overlayedit.querySelector('#tiktok').value,
                     twitch: overlayedit.querySelector('#twitch').value,
                     youtube: overlayedit.querySelector('#youtube').value
+                },
+                countdown: {
+                    timer: formatDuration(h * 3600 + m * 60 + s),
+                    text: overlayedit.querySelector('#countdowntext').value
                 }
             };
             overlayview.innerHTML = `<pre>${JSON.stringify(updatedConfig, null, 2)}</pre>`;

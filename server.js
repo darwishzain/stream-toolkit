@@ -99,7 +99,7 @@ function sendAlert(type, user, details, message = "") {
         timestamp: Date.now()
     });
 }
-const twitchchannel = config.chatbox.twitch;
+const twitchchannel = config.username.twitch;
 if(twitchchannel !== '')
 {
     ComfyJS.onConnected = (address, port) => {
@@ -158,9 +158,9 @@ async function youtubeVideoId(youtubechannel){
     return null;
 }
 async function youtubeChat(){
-    if (!config.chatbox.youtubechannel) return;
+    if (!config.username.youtube) return;
     const youtube = await Innertube.create({ cache: new UniversalCache() });
-    const videoId = await youtubeVideoId(config.chatbox.youtubechannel);
+    const videoId = await youtubeVideoId(config.username.youtube);
     if (!videoId) {
         console.error('[YouTube] No active live video found for the specified YouTube channel.');
         return;
@@ -182,7 +182,7 @@ async function youtubeChat(){
     });
     liveChat.start();
 }
-if (config.chatbox.youtubechannel) {
+if (config.username.youtube) {
     youtubeChat().catch(err => {
         console.error('[YouTube] Error connecting to YouTube live chat:', err);
     });

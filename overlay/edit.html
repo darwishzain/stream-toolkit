@@ -24,40 +24,54 @@
                     Copy to Clipboard <i class="bi bi-copy"></i>
                 </button>
             </div>
-            <p class="overlay-text-md">Theme</p>
-            <select name="theme" id="theme"></select>
+            <div class="row">
+                <div class="col-4 d-flex flex-column">
+                    <label for="theme" class="overlay-text-sm">Theme</label>
+                    <select name="theme" id="theme" class="overlay-input-sm"></select>
+                </div>
+                <div class="col-4 d-flex flex-column">
+                    <label for="font-family" class="overlay-text-sm">Font Family</label>
+                    <input type="text" name="font-family" id="font-family" placeholder="Font Family" class="overlay-input-sm">
+                </div>
+                <div class="col-4 d-flex flex-column">
+                    <label for="font-size" class="overlay-text-sm">Font Size</label>
+                    <input type="text" name="font-size" id="font-size" placeholder="Font Size" class="overlay-input-sm">
+                </div>
+            </div>
             <p class="overlay-text-md">Colors</p>
             <div class="row">
-                <div class="col-6 d-flex flex-column">
+                <div class="col-4 d-flex flex-column">
                     <label for="background" class="overlay-text-sm">Background</label>
                     <input type="text" name="background" id="background" placeholder="Background" class="overlay-input-sm">
                     <label for="surface" class="overlay-text-sm">Surface</label>
                     <input type="text" name="surface" id="surface" placeholder="Surface" class="overlay-input-sm">
-                    <label for="text" class="overlay-text-sm">Text</label>
-                    <input type="text" name="accent" id="text" placeholder="Text" class="overlay-input-sm">
                 </div>
-                <div class="col-6 d-flex flex-column">
+                <div class="col-4 d-flex flex-column">
+                    <label for="text" class="overlay-text-sm">Text</label>
+                    <input type="text" name="text" id="text" placeholder="Text" class="overlay-input-sm">
                     <label for="muted" class="overlay-text-sm">Text Muted</label>
                     <input type="text" name="muted" id="muted" placeholder="Text Muted" class="overlay-input-sm">
+                </div>
+                <div class="col-4 d-flex flex-column">
                     <label for="accent" class="overlay-text-sm">Text Accent</label>
                     <input type="text" name="text-accent" id="accent" placeholder="Text Accent" class="overlay-input-sm">
                     <label for="border" class="overlay-text-sm">Border</label>
                     <input type="text" name="text-border" id="border" placeholder="Border" class="overlay-input-sm">
                 </div>
             </div>
-            <p class="overlay-text-md">Fonts</p>
-            <div class="row">
-                <div class="col-6 d-flex flex-column">
-                    <label for="font-family" class="overlay-text-sm">Font Family</label>
-                    <input type="text" name="font-family" id="font-family" placeholder="Font Family" class="overlay-input-sm">
-                </div>
-                <div class="col-6 d-flex flex-column">
-                    <label for="font-size" class="overlay-text-sm">Font Size</label>
-                    <input type="text" name="font-size" id="font-size" placeholder="Font Size" class="overlay-input-sm">
-                </div>
-            </div>
             <p class="overlay-text-md">Timezone</p>
-            <select name="timezone" id="timezone"></select>
+            <select name="timezone" id="timezone" class="overlay-input-sm"></select>
+            <p class="overlay-text-md">Social Media</p>
+            <div class="row">
+                <label for="instagram" class="overlay-text-sm">https://instagram.com/</label>
+                <input type="text" name="instagram" id="instagram" placeholder="Instagram" class="overlay-input-sm">
+                <label for="tiktok" class="overlay-text-sm">https://tiktok.com/@</label>
+                <input type="text" name="tiktok" id="tiktok" placeholder="TikTok" class="overlay-input-sm">
+                <label for="twitch" class="overlay-text-sm">https://twitch.tv/</label>
+                <input type="text" name="twitch" id="twitch" placeholder="Twitch" class="overlay-input-sm">
+                <label for="youtube" class="overlay-text-sm">https://youtube.com/@</label>
+                <input type="text" name="youtube" id="youtube" placeholder="YouTube" class="overlay-input-sm">
+            </div>
         </div>
         <div id="view" class="overlay-container-lg w-50"></div>
     </div>
@@ -102,11 +116,19 @@
                 overlayedit.querySelector('#font-family').value = data.typography.fontFamily;
                 overlayedit.querySelector('#font-size').value = data.typography.fontSizeBase;
                 overlayedit.querySelector('#timezone').value = data.timezone;
+                overlayedit.querySelector('#instagram').value = data.username.instagram;
+                overlayedit.querySelector('#tiktok').value = data.username.tiktok;
+                overlayedit.querySelector('#twitch').value = data.username.twitch;
+                overlayedit.querySelector('#youtube').value = data.username.youtube;
                 overlayview.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
             });
         overlayedit.addEventListener('input', () => {
             const updatedConfig = {
                 theme: overlayedit.querySelector('#theme').value,
+                typography: {
+                    fontFamily: overlayedit.querySelector('#font-family').value,
+                    fontSizeBase: overlayedit.querySelector('#font-size').value
+                },
                 colours: {
                     background: overlayedit.querySelector('#background').value,
                     surface: overlayedit.querySelector('#surface').value,
@@ -115,11 +137,13 @@
                     accent: overlayedit.querySelector('#accent').value,
                     border: overlayedit.querySelector('#border').value
                 },
-                typography: {
-                    fontFamily: overlayedit.querySelector('#font-family').value,
-                    fontSizeBase: overlayedit.querySelector('#font-size').value
-                },
-                timezone: overlayedit.querySelector('#timezone').value
+                timezone: overlayedit.querySelector('#timezone').value,
+                username: {
+                    instagram: overlayedit.querySelector('#instagram').value,
+                    tiktok: overlayedit.querySelector('#tiktok').value,
+                    twitch: overlayedit.querySelector('#twitch').value,
+                    youtube: overlayedit.querySelector('#youtube').value
+                }
             };
             overlayview.innerHTML = `<pre>${JSON.stringify(updatedConfig, null, 2)}</pre>`;
         });

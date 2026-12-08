@@ -4,20 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stream Toolkit</title>
-    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <script type="text/javascript" src="/overlay/lib/main.js"></script>
     <script src="/socket.io/socket.io.js"></script>
     <link rel="shortcut icon" href="/assets/broadcast.svg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
 <body>
-    <div id="overlays" class="overlay-container-md"></div>
+    <div class="bg-primary text-white w-100 p-3">
+        <h1>
+            Stream Toolkit
+        </h1>
+    </div>
+    <div id="overlays" class=""></div>
     <script>
         const overlays = document.getElementById('overlays');
         const socket = io();
         socket.on('overlays',(overlayArray) => {
             overlays.innerHTML = '';
-            overlays.innerHTML += '<div class="">';
-            overlays.innerHTML += '<h1 class="overlay-text-lg">Overlays</h1>';
+            overlays.innerHTML += '<div>';
+            overlays.innerHTML += `
+            <p class="fs-2 fw-bold">
+                Overlays
+                <a href="/overlay/edit.html" class="float-right btn btn-outline-dark" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-gear"></i> Settings
+                </a>
+            </p>
+            `;
             overlayArray.forEach((overlay) => {
                 fetch('overlay/'+overlay)
                     .then(response => response.text())
@@ -26,7 +38,7 @@
                         const title = doc.title;
                         const pageId = doc.documentElement.getAttribute('data-page-id'); 
                         //console.log('Title:', title, 'ID:', pageId);
-                        overlays.innerHTML += `<a class="overlay-container-sm btn text-white mx-2" href="overlay/${overlay}" target="_blank">
+                        overlays.innerHTML += `<a class="btn btn-outline-primary text-decoration-none mx-2" href="overlay/${overlay}" target="_blank">
                             ${title}
                         </a>`;
                     });
